@@ -1,0 +1,26 @@
+
+NETWORK TROUBLESHOOTING GUIDE
+
+Problem: Cannot connect to the internet.
+Solution:
+1. Check whether Wi-Fi is enabled.
+2. Restart the Wi-Fi router.
+3. Check network cables.
+4. Disconnect and reconnect to the network.
+5. Contact IT support if the problem continues.
+
+Problem: Shared network drive is inaccessible.
+Solution:
+1. Check the internet and network connection.
+2. Verify that the network drive path is correct.
+3. Check whether the user has permission to access the shared folder.
+4. Disconnect and reconnect the network drive.
+5. Contact the IT administrator if access is still denied.
+
+Problem: Network connection is very slow.
+Solution:
+1. Restart the router.
+2. Disconnect unused devices.
+3. Check network bandwidth.
+4. Restart the computer.
+5. Contact IT support if the problem persists.

@@ -1,0 +1,27 @@
+
+SOFTWARE TROUBLESHOOTING GUIDE
+
+Problem: Software application is crashing.
+Solution:
+1. Close the application and reopen it.
+2. Restart the computer.
+3. Check whether updates are available.
+4. Install the latest available updates.
+5. Reinstall the application if the issue continues.
+6. Contact IT support if the problem persists.
+
+Problem: Microsoft Office applications are not responding.
+Solution:
+1. Close all Office applications.
+2. Open Task Manager and end any stuck Office processes.
+3. Restart the computer.
+4. Check for Office updates.
+5. Contact IT support if the issue continues.
+
+Problem: Application installation failed.
+Solution:
+1. Check available disk space.
+2. Verify administrator permissions.
+3. Check the installation file.
+4. Restart the computer and try again.
+5. Contact IT support if installation still fails.

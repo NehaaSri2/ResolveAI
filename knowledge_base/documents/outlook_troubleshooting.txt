@@ -1,0 +1,25 @@
+
+OUTLOOK EMAIL TROUBLESHOOTING GUIDE
+
+Problem: Outlook is not opening.
+Solution:
+1. Close Outlook completely.
+2. Open Task Manager and check whether Outlook is still running.
+3. End the Outlook process if necessary.
+4. Restart Outlook.
+5. If the issue continues, restart the computer.
+
+Problem: Outlook is not sending or receiving emails.
+Solution:
+1. Check the internet connection.
+2. Verify that Outlook is not in Work Offline mode.
+3. Check the mailbox storage limit.
+4. Restart Outlook.
+5. Contact IT support if the issue persists.
+
+Problem: Outlook keeps asking for a password.
+Solution:
+1. Verify the internet connection.
+2. Check whether the account password has changed.
+3. Sign out and sign in again.
+4. Contact IT support if authentication continues to fail.

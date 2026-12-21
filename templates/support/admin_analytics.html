@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveAI Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+<div class="max-w-7xl mx-auto p-6">
+
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-blue-800">
+                ResolveAI Analytics
+            </h1>
+            <p class="text-gray-600">
+                IT Support Performance Dashboard
+            </p>
+        </div>
+
+        <a href="{% url 'agent_dashboard' %}"
+           class="bg-blue-600 text-white px-5 py-3 rounded-lg">
+            Agent Dashboard
+        </a>
+
+        <a href="{% url 'export_tickets_excel' %}"
+           class="bg-green-600 text-white px-5 py-3 rounded-lg">
+           Download Excel 
+        </a>
+        
+        <a href="{% url 'export_tickets_pdf' %}"
+           class="bg-red-600 text-white px-5 py-3 rounded-lg">
+           Download PDF
+        </a>
+    </div>
+
+    <h2 class="text-xl font-bold mb-4">Ticket Overview</h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+
+        <div class="bg-white p-5 rounded-xl shadow">
+            <p class="text-gray-500">Total Tickets</p>
+            <p class="text-3xl font-bold">{{ total_tickets }}</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow">
+            <p class="text-gray-500">Open</p>
+            <p class="text-3xl font-bold text-blue-600">{{ open_tickets }}</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow">
+            <p class="text-gray-500">In Progress</p>
+            <p class="text-3xl font-bold text-yellow-600">{{ progress_tickets }}</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow">
+            <p class="text-gray-500">Resolved</p>
+            <p class="text-3xl font-bold text-green-600">{{ resolved_tickets }}</p>
+        </div>
+
+    </div>
+
+    <h2 class="text-xl font-bold mb-4">Priority Distribution</h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+
+        <div class="bg-white p-5 rounded-xl shadow">
+            <p class="text-gray-500">Critical</p>
+            <p class="text-3xl font-bold text-red-600">{{ critical_tickets }}</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow">
+            <p class="text-gray-500">High</p>
+            <p class="text-3xl font-bold text-orange-600">{{ high_tickets }}</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow">
+            <p class="text-gray-500">Medium</p>
+            <p class="text-3xl font-bold text-yellow-600">{{ medium_tickets }}</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl shadow">
+            <p class="text-gray-500">Low</p>
+            <p class="text-3xl font-bold text-green-600">{{ low_tickets }}</p>
+        </div>
+
+    </div>
+
+    <h2 class="text-xl font-bold mb-4">Ticket Categories</h2>
+
+<!-- Professional Pie Chart Analytics -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+
+    <!-- Priority Pie Chart -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <h2 class="text-lg font-bold text-gray-800 mb-5">
+            Priority Distribution
+        </h2>
+        <div class="relative h-64">
+            <canvas id="priorityChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Category Pie Chart -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <h2 class="text-lg font-bold text-gray-800 mb-5">
+            Category Distribution
+        </h2>
+        <div class="relative h-64">
+            <canvas id="categoryChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Status Pie Chart -->
+    <div class="bg-white p-6 rounded-2xl shadow-lg">
+        <h2 class="text-lg font-bold text-gray-800 mb-5">
+            Ticket Status
+        </h2>
+        <div class="relative h-64">
+            <canvas id="statusChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<script>
+Chart.register(ChartDataLabels);
+
+const commonOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+        legend: {
+            position: "bottom",
+            labels: {
+                padding: 18,
+                usePointStyle: true
+            }
+        },
+        datalabels: {
+            color: "#ffffff",
+            font: {
+                weight: "bold",
+                size: 14
+            },
+            formatter: (value) => value > 0 ? value : ""
+        }
+    }
+};
+
+// PRIORITY DATA
+new Chart(document.getElementById("priorityChart"), {
+    type: "pie",
+    data: {
+        labels: ["Critical", "High", "Medium", "Low"],
+        datasets: [{
+            data: [
+                {{ critical_tickets }},
+                {{ high_tickets }},
+                {{ medium_tickets }},
+                {{ low_tickets }}
+            ],
+            backgroundColor: [
+                "#ef4444",
+                "#f97316",
+                "#eab308",
+                "#22c55e"
+            ],
+            borderColor: "#ffffff",
+            borderWidth: 3
+        }]
+    },
+    options: commonOptions
+});
+
+// CATEGORY DATA
+new Chart(document.getElementById("categoryChart"), {
+    type: "pie",
+    data: {
+        labels: [
+            {% for item in category_stats %}
+                "{{ item.category|escapejs }}",
+            {% endfor %}
+        ],
+        datasets: [{
+            data: [
+                {% for item in category_stats %}
+                    {{ item.total }},
+                {% endfor %}
+            ],
+            backgroundColor: [
+                "#3b82f6",
+                "#8b5cf6",
+                "#06b6d4",
+                "#f59e0b",
+                "#ec4899",
+                "#10b981"
+            ],
+            borderColor: "#ffffff",
+            borderWidth: 3
+        }]
+    },
+    options: commonOptions
+});
+
+// STATUS DATA
+new Chart(document.getElementById("statusChart"), {
+    type: "pie",
+    data: {
+        labels: ["Open", "In Progress", "Resolved", "Closed"],
+        datasets: [{
+            data: [
+                {{ open_tickets }},
+                {{ progress_tickets }},
+                {{ resolved_tickets }},
+                {{ closed_tickets }}
+            ],
+            backgroundColor: [
+                "#3b82f6",
+                "#f59e0b",
+                "#22c55e",
+                "#64748b"
+            ],
+            borderColor: "#ffffff",
+            borderWidth: 3
+        }]
+    },
+    options: commonOptions
+});
+</script>
+
+
+    <div class="bg-white p-6 rounded-xl shadow mb-8">
+
+        {% for item in category_stats %}
+            <div class="mb-5">
+
+                <div class="flex justify-between mb-2">
+                    <span class="font-medium">{{ item.category }}</span>
+                    <span class="font-bold">{{ item.total }}</span>
+                </div>
+
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                    <div class="bg-blue-600 h-3 rounded-full"
+                         style="width: {% widthratio item.total total_tickets 100 %}%">
+                    </div>
+                </div>
+
+            </div>
+        {% empty %}
+            <p class="text-gray-500">No ticket data available.</p>
+        {% endfor %}
+
+    </div>
+
+    <h2 class="text-xl font-bold mb-4">Recent Support Tickets</h2>
+
+    <div class="bg-white rounded-xl shadow overflow-x-auto">
+
+        <table class="w-full text-left">
+
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="p-4">Ticket ID</th>
+                    <th class="p-4">Title</th>
+                    <th class="p-4">Employee</th>
+                    <th class="p-4">Category</th>
+                    <th class="p-4">Priority</th>
+                    <th class="p-4">Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for ticket in recent_tickets %}
+                    <tr class="border-t">
+                        <td class="p-4">#{{ ticket.id }}</td>
+                        <td class="p-4">{{ ticket.title }}</td>
+                        <td class="p-4">{{ ticket.employee.username }}</td>
+                        <td class="p-4">{{ ticket.category }}</td>
+                        <td class="p-4">{{ ticket.priority }}</td>
+                        <td class="p-4">{{ ticket.status }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="6" class="p-4 text-center">
+                            No tickets available.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="text-center text-gray-500 mt-8">
+        ResolveAI - AI-Powered IT Helpdesk and Support Automation
+    </p>
+
+</div>
+
+</body>
+</html>

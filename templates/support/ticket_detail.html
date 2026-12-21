@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveAI | Ticket Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+    <nav class="bg-slate-900 text-white px-8 py-5 flex justify-between">
+        <h1 class="text-2xl font-bold">ResolveAI</h1>
+        <a href="{% url 'logout' %}" class="bg-red-500 px-4 py-2 rounded-lg">Logout</a>
+    </nav>
+
+    <main class="max-w-4xl mx-auto p-8">
+        <a href="{% url 'dashboard' %}" class="text-blue-600 hover:underline">
+            ← Back to Dashboard
+        </a>
+
+        <div class="bg-white rounded-xl shadow p-8 mt-6">
+            <h2 class="text-2xl font-bold mb-6">Ticket #{{ ticket.id }}</h2>
+
+            <h3 class="text-xl font-semibold">{{ ticket.title }}</h3>
+
+            <div class="grid grid-cols-2 gap-6 mt-8">
+                <div>
+                    <p class="text-slate-500">AI Predicted Category</p>
+                    <p class="font-semibold">{{ ticket.category }}</p>
+                </div>
+
+                <div>
+                    <p class="text-slate-500">Priority</p>
+                    <p class="font-semibold">{{ ticket.priority }}</p>
+                </div>
+
+                <div>
+                    <p class="text-slate-500">Status</p>
+                    <p class="font-semibold">{{ ticket.status }}</p>
+                </div>
+
+                <div>
+                    <p class="text-slate-500">Created At</p>
+                    <p class="font-semibold">{{ ticket.created_at|date:"d M Y, h:i A" }}</p>
+                </div>
+            </div>
+
+            <div class="mt-8 border-t pt-6">
+                <h4 class="font-semibold mb-3">Issue Description</h4>
+                <p class="text-slate-700 whitespace-pre-line">{{ ticket.description }}</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

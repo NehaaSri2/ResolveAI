@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveAI Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="max-w-3xl mx-auto p-6">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+
+            <h1 class="text-3xl font-bold text-purple-700 mb-2">
+                ResolveAI AI Agent
+            </h1>
+
+            <p class="text-gray-600 mb-6">
+                Tell ResolveAI what you need. It can create support tickets for you.
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-4">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label class="block font-semibold mb-2">
+                    Your Request
+                </label>
+
+                <textarea
+                    name="question"
+                    rows="5"
+                    required
+                    placeholder="Example: My laptop is not starting. Please create a support ticket."
+                    class="w-full border rounded-lg p-3 mb-4"
+                >{{ question }}</textarea>
+
+                <button
+                    type="submit"
+                    class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-lg font-semibold"
+                >
+                    Send to AI Agent
+                </button>
+            </form>
+
+            {% if answer %}
+                <div class="mt-8 bg-purple-50 border border-purple-200 rounded-lg p-6">
+                    <h2 class="text-xl font-bold text-purple-800 mb-3">
+                        ResolveAI Response
+                    </h2>
+
+                    <div class="text-gray-800 whitespace-pre-line">{{ answer }}</div>
+                </div>
+            {% endif %}
+
+            <a href="{% url 'dashboard' %}"
+               class="inline-block mt-6 text-purple-600 hover:underline">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>

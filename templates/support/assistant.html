@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolveAI Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="max-w-3xl mx-auto p-6">
+        <div class="bg-white rounded-xl shadow-lg p-8">
+
+            <h1 class="text-3xl font-bold text-blue-700 mb-2">
+                ResolveAI Assistant
+            </h1>
+
+            <p class="text-gray-600 mb-6">
+                Describe your technical problem and get AI-powered troubleshooting guidance.
+            </p>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="bg-red-100 text-red-700 p-3 rounded-lg mb-4">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label class="block font-semibold mb-2">
+                    Your Question
+                </label>
+
+                <textarea
+                    name="question"
+                    rows="4"
+                    required
+                    placeholder="Example: My Outlook is not sending emails..."
+                    class="w-full border rounded-lg p-3 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >{{ question }}</textarea>
+
+                <button
+                    type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold"
+                >
+                    Get Solution
+                </button>
+            </form>
+
+            {% if answer %}
+                <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
+
+                    <h2 class="text-xl font-bold text-blue-800 mb-3">
+                        AI-Generated Solution
+                    </h2>
+
+                    <div class="text-gray-800 whitespace-pre-line">
+                        {{ answer }}
+                    </div>
+
+                    {% if sources %}
+                        <div class="mt-6 border-t border-blue-200 pt-4">
+                            <h3 class="font-bold text-blue-800 mb-2">
+                                Knowledge Base Sources
+                            </h3>
+
+                            <ul class="list-disc pl-6 text-gray-700">
+                                {% for source in sources %}
+                                    <li>{{ source }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endif %}
+
+            <a href="{% url 'dashboard' %}"
+               class="inline-block mt-6 text-blue-600 hover:underline">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>
