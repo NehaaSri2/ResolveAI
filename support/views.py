@@ -235,7 +235,7 @@ def admin_analytics(request):
 @login_required
 @user_passes_test(is_support_agent)
 def export_tickets_excel(request):
-    tickets = SupportTicket.objects.all().order_by("-created_at")
+    tickets = SupportTicket.objects.all().order_by("id")
 
     workbook = Workbook()
     sheet = workbook.active
@@ -268,7 +268,7 @@ def export_tickets_excel(request):
 @login_required
 @user_passes_test(is_support_agent)
 def export_tickets_pdf(request):
-    tickets = SupportTicket.objects.all().order_by("-created_at")
+    tickets = SupportTicket.objects.all().order_by("id")
 
     buffer = BytesIO()
 
