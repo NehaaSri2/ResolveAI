@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 class SupportTicket(models.Model):
 
     CATEGORY_CHOICES = [
-        ("Fileservice", "Fileservice"),
+        ("Fileservice", "File Service"),
         ("Support general", "Support general"),
         ("Software", "Software"),
         ("O365", "O365"),

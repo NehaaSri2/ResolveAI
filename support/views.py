@@ -41,7 +41,7 @@ def create_ticket(request):
             f"Ticket #{ticket.id} created successfully. "
             f"Predicted category: {predicted_category}"
         )
-        return redirect("create_ticket")
+        return redirect("dashboard")
 
     return render(request, "support/create_ticket.html")
 
