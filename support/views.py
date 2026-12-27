@@ -15,6 +15,8 @@ from reportlab.lib.pagesizes import A4, landscape
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
 from reportlab.lib.styles import getSampleStyleSheet
 from io import BytesIO
+from datetime import timedelta
+from django.utils import timezone
 
 @login_required
 def create_ticket(request):
@@ -88,22 +90,45 @@ from django.contrib.auth.decorators import user_passes_test
 def is_support_agent(user):
     return user.is_staff
 
-@user_passes_test(is_support_agent)
-def agent_dashboard(request):
-    tickets = SupportTicket.objects.all().order_by("-created_at")
-
-    return render(
-        request,
-        "support/agent_dashboard.html",
-        {"tickets": tickets}
-    )
-
-
-
 @login_required
 @user_passes_test(is_support_agent)
 def agent_dashboard(request):
-    tickets = SupportTicket.objects.all().order_by("-created_at")
+    tickets = SupportTicket.objects.select_related("employee").all()
+
+    selected_priority = request.GET.get("priority", "")
+    selected_status = request.GET.get("status", "")
+    selected_sort = request.GET.get("sort", "newest")
+
+    valid_priorities = {
+        value for value, label in SupportTicket.PRIORITY_CHOICES
+    }
+    valid_statuses = {
+        value for value, label in SupportTicket.STATUS_CHOICES
+    }
+
+    if selected_priority in valid_priorities:
+        tickets = tickets.filter(priority=selected_priority)
+    else:
+        selected_priority = ""
+
+    if selected_status in valid_statuses:
+        tickets = tickets.filter(status=selected_status)
+    else:
+        selected_status = ""
+
+    if selected_sort == "oldest":
+        tickets = tickets.order_by("created_at")
+    else:
+        selected_sort = "newest"
+        tickets = tickets.order_by("-created_at")
+
+    aging_threshold = timezone.now() - timedelta(days=3)
+
+    for ticket in tickets:
+        ticket.is_aging = (
+            ticket.status not in ["Resolved", "Closed"]
+            and ticket.created_at <= aging_threshold
+        )
 
     return render(
         request,
@@ -112,9 +137,12 @@ def agent_dashboard(request):
             "tickets": tickets,
             "priority_choices": SupportTicket.PRIORITY_CHOICES,
             "status_choices": SupportTicket.STATUS_CHOICES,
+            "selected_priority": selected_priority,
+            "selected_status": selected_status,
+            "selected_sort": selected_sort,
+            "aging_days": 3,
         }
     )
-
 
 @login_required
 @user_passes_test(is_support_agent)
